@@ -9,21 +9,21 @@ I wrote it in Python in April 2020, as the second challenge for Technocrats Robo
 - The server has six addresses, each with a delivery time between 8 and 20 seconds.
 - Each truck connects on its own port, 9997, 9998 or 9999.
 - A truck says `free` when it wants work. The server sends it an address and a time, and the truck says `busy` until that time is up.
+- Every message ends with a line break, so messages that arrive together can still be told apart.
+- When all the addresses are delivered, the server says `done`, the trucks stop, and so does the server.
 - The server uses `select` to listen to all three trucks at once, without threads.
 
 ## Run it
 
-The log is saved to a folder on my old laptop, so first change that path near the top of `TCR2.py`. Then start the server and the three trucks in separate terminals:
+Needs Python 3.8 or newer. Start the server and the three trucks in separate terminals:
 
 ```bash
 python TCR2.py
-python client11.py
-python client12.py
-python client13.py
+python truck.py 1
+python truck.py 2
+python truck.py 3
 ```
 
-`Experiment.py` is an earlier version of the server.
+A full run takes about half a minute. The list of deliveries is saved as `output.txt`. To save it somewhere else, start the server with `--log` and a file name.
 
-## Known issue
-
-A run can stop after a few deliveries. The trucks send `busy` over and over with nothing between the messages, so a `free` can arrive stuck to the end of one and be missed.
+`Experiment.py` is an earlier version of the server, and it does not work with `truck.py`.
